@@ -1,5 +1,5 @@
 Reporting bugs
---------------
+==============
 
 **Warning: Do not submit bug reports at bugs.winehq.org when using this
 version!**
