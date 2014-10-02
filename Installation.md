@@ -38,7 +38,7 @@ sudo pacman-key --lsign-key E49CC0415DC2D5CA
 
 Afterwards you have to add the following lines to `/etc/pacman.conf`:
 ```
-[compholio]
+[pipelight]
 Server = http://cdn.fds-team.de/stable/arch/$arch
 ```
 
