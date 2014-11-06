@@ -1,27 +1,27 @@
-Using Wine-Compholio
-====================
+Using Wine Staging
+==================
 
 Since we don't want to duplicate a lot of information here, we recommend
 to take a look at the [official Wine FAQ](http://wiki.winehq.org/FAQ) for
 general information about how to use Wine. The following part will mainly
-concentrate on the differences between wine and Wine-Compholio.
+concentrate on the differences between wine and Wine Staging.
 
 
-Running Wine-Compholio
-----------------------
+Running Wine Staging
+--------------------
 
 **Using multiple Wine versions:** Unless you specify a special `WINEPREFIX`
-environment variable, Wine-Compholio will use the same wineprefix `~/.wine`
+environment variable, Wine Staging will use the same wineprefix `~/.wine`
 (in your home directory) like regular wine. This allows you to use your
 already installed programs directly, without much effort or reinstalling
-them. Often you have both regular wine and Wine-Compholio installed at the
+them. Often you have both regular wine and Wine Staging installed at the
 same time, which is *absolutely no problem* - by typing in either `wine`
 (=regular wine) or `/opt/wine-compholio/bin/wine` you can decide, which
 wine version you want to run. You can switch between versions as often as
 you like - just make sure that all Windows programs have terminated before
 starting them with a different version.
 
-To run Wine-Compholio always type `/opt/wine-compholio/bin/wine`, for example:
+To run Wine Staging always type `/opt/wine-compholio/bin/wine`, for example:
 ```bash
 cd ~/.wine/drive_c/<your path>/
 /opt/wine-compholio/bin/wine game.exe
@@ -45,7 +45,7 @@ related programs, here are some additional example:
 ...
 ```
 
-If you're an experienced user, and always want to use Wine-Compholio, you
+If you're an experienced user, and always want to use Wine Staging, you
 can also add `/opt/wine-compholio/bin` to your bash profile. We will not
 go into detail here, because such a setup has the big disadvantage, that
 it hides which version you're using - which is very important for getting
