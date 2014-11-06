@@ -1,15 +1,11 @@
-How to install Wine-Compholio
-=============================
+How to install Wine Staging
+===========================
 
-Ready-to-use packages for Wine-Compholio are available for a variety
+Ready-to-use packages for Wine Staging are available for a variety
 of different Linux distributions directly for download. Just follow the
 instructions below to install it (and all required dependencies). After the
 installation, please take a look at the next section for instructions how
 to use it in order to run your desired application.
-
-**Important:** If you already have installed 'pipelight' on your system, there
-is a good chance that you already have Wine-Compholio. Take a look at the
-next section on how to find out if this is the case.
 
 If your distribution is not listed below, feel free to add a feature request -
 if the demand is high enough we might consider packaging it for additional
@@ -42,7 +38,7 @@ Afterwards you have to add the following lines to `/etc/pacman.conf`:
 Server = http://cdn.fds-team.de/stable/arch/$arch
 ```
 
-Now you can install Wine-Compholio directly using `pacman`:
+Now you can install Wine Staging directly using `pacman`:
 ```bash
 sudo pacman -Syu wine-compholio
 ```
@@ -139,10 +135,15 @@ zypper install wine-compholio
 ![alt text](http://repos.fds-team.de/misc/images/fedora.png) Fedora
 -------------------------------------------------------------------
 
-**Warning:** In contrary to other distributions, its not possible to have both
-a regular wine version and Wine-Compholio installed at the same time - using
-the instructions below will replace your regular version. Moreover it will
-be installed to `/usr/bin/wine` in contrary to `/opt/wine-compholio/bin/wine`.
+**Note:** At the moment Fedora ships Wine Staging as the default version. There
+should be no need to use this packages, except support is removed again in the
+future, or the version provided by Fedora is not new enough. Check with
+`wine --version` and `wine --patches` to find out if your version has any patches
+applied or not.
+
+The version provided in our Fedora repository will install to `/usr/bin/wine`
+and replaces the regular Wine version. It is not possible to have both our version
+and the one officially provided by Fedora installed at the same time.
 
 As a first step you have to add the repository - this step depends on the
 Fedora version you're using.
@@ -164,17 +165,6 @@ Afterwards run the following command to install the package:
 sudo yum install wine-compholio
 ```
 
-Please note that you might run into trouble if the official Fedora package
-(without compholio patches) is newer than the one from the repository above,
-so if something doesn't work, always make sure that you have installed
-our version. To do that just run:
-```bash
-/usr/bin/wine --patches
-```
-
-When you're using Wine-Compholio this will show to a list of all patches
-included, for an unpatched version this command will fail.
-
 
 ![alt text](http://repos.fds-team.de/misc/images/mageia.png) Mageia 4
 ---------------------------------------------------------------------
@@ -188,14 +178,14 @@ rpm --import Release.key
 If you're using a 32-bit version of Mageia just add the repository
 for 32-bit packages:
 ```bash
-sudo urpmi.addmedia "Compholio 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 ```
 
 For a 64-bit version of Mageia you'll need both the 32-bit and the
 64-bit repository:
 ```bash
-sudo urpmi.addmedia "Compholio 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
-sudo urpmi.addmedia "Compholio 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
+sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
 ```
 
 Afterwards run the following commands to install the package:
