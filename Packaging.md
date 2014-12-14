@@ -35,9 +35,11 @@ explain how to compile Wine Staging. If you encounter any problems, feel free to
 join our IRC channel.
 
 As the first step please grab the latest Wine source (or use the git repos for
-development): ```bash wget
-http://prdownloads.sourceforge.net/wine/wine-1.7.31.tar.bz2 wget
-https://github.com/wine-compholio/wine-staging/archive/v1.7.31.tar.gz ```
+development): 
+```bash 
+wget http://prdownloads.sourceforge.net/wine/wine-1.7.31.tar.bz2 
+wget https://github.com/wine-compholio/wine-staging/archive/v1.7.31.tar.gz
+```
 
 Extract the archives:
 ```bash
