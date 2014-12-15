@@ -32,25 +32,25 @@ may want to provide as much features as possible if you are creating a package.
 The following instructions (based on the [Gentoo
 Wiki](https://wiki.gentoo.org/wiki/Netflix/Pipelight#Compiling_manually)) will
 explain how to compile Wine Staging. If you encounter any problems, feel free to
-join our IRC channel.
+join our IRC channel #wine-staging.
 
 As the first step please grab the latest Wine source (or use the git repos for
-development): 
+development):
 ```bash 
-wget http://prdownloads.sourceforge.net/wine/wine-1.7.31.tar.bz2 
-wget https://github.com/wine-compholio/wine-staging/archive/v1.7.31.tar.gz
+wget http://prdownloads.sourceforge.net/wine/wine-1.7.33.tar.bz2 
+wget https://github.com/wine-compholio/wine-staging/archive/v1.7.33.tar.gz
 ```
 
 Extract the archives:
 ```bash
 tar xvjf wine-1*.tar.bz2
 cd wine-1*
-tar xvzf ../v1.7.31.tar.gz --strip-components 1
+tar xvzf ../v1.7.33.tar.gz --strip-components 1
 ```
 
 And apply the patches:
 ```bash
-make -C ./patches DESTDIR=$(pwd) install
+make -C ./patches DESTDIR="$(pwd)" install
 ```
 
 Afterwards run configure (you can also specify a prefix if you don't want to
@@ -85,7 +85,7 @@ failure to apply all patches.
 Lets assume you want to exclude the patchset in directory `DIRNAME`, then
 just invoke the Makefile like this:
 ```bash
-make -C ./patches DESTDIR=$(pwd) install -W DIRNAME.ok
+make -C ./patches DESTDIR="$(pwd)" install -W DIRNAME.ok
 ```
 
 Using the same method its also possible to exclude multiple patchsets. If you
@@ -93,5 +93,5 @@ want to exclude a very large number of patches, it is easier to do specify
 a list of patches which should be included instead. To apply for example
 only the patchsets in directory `DIRNAME1` and `DIRNAME2`, you can use:
 ```bash
-make -C ./patches DESTDIR=$(pwd) PATCHLIST="DIRNAME1.ok DIRNAME2.ok" install
+make -C ./patches DESTDIR="$(pwd)" PATCHLIST="DIRNAME1.ok DIRNAME2.ok" install
 ```
