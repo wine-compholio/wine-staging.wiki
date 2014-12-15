@@ -10,11 +10,11 @@ at the end of this document for more details.
 Before you can start compiling Wine Staging, you need to make sure that you have
 all necessary dependencies installed. The easiest way to find the appropriate
 packages for your distribution (especially if you want to create a package) is
-to take a look at an existing Wine source package. In case you are using a 64
-bit system, you can choose to compile Wine for 32 and 64 bit, but you will
-always need the 32 bit part. Depending on the Distribution you are using, this
-can be a bit complicated and you can find some tips in the Wine
-[Wiki](http://wiki.winehq.org/WineOn64bit).
+to take a look at an existing Wine source packages. In case you are using a 64
+bit system, you can optionally decide to compile Wine for 32 and 64 bit to create
+a "WOW64" build, but you will always need at least the 32 bit part. Depending on
+the Distribution you are using, this can be a bit complicated and you can find
+some tips in the Wine [Wiki](http://wiki.winehq.org/WineOn64bit).
 
 Wine Staging also supports the following optional dependencies:
 
