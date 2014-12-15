@@ -7,6 +7,9 @@
 
   * [[Packaging]]
 
+* [[Configuration]]
+  * [[DLL-Redirects]]
+
 * [Installation](http://www.wine-staging.com/install.html)
 
 * [[Usage]]
