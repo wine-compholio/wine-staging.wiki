@@ -13,8 +13,8 @@ The same values can also be configured using the application specific registry k
 ### DirectSound Mixing buffers
 Wine does not support hardware mixing of sound buffers (and most linux sound drivers don't support it either) and therefore the whole sound mixing is done on the CPU. This can cause trouble for games that use DirectSound with many different sound buffers, especially if they have different sampling rates. Some games even use one sound buffer per sound causing Wines complicated sound mixing algorithm to slow down the whole game. We added a patch to Wine Staging which uses a faster but slightly more incorrect algorithm if a specific number of sound buffers is exceeded. The default limit is 4 but it can be changed through the following registry key.
 
-| Registry Key                                | Type  | Values | Description        |
-|---------------------------------------------|-------|--------|--------------------|
-| HKCU\Software\Wine\DirectSound\HQBuffersMax | DWORD |  >= 0  | sound buffer limit |
+| Registry Key                                | Type  | Values | Description  |
+|---------------------------------------------|-------|--------|--------------|
+| HKCU\Software\Wine\DirectSound\HQBuffersMax | DWORD |  >= 0  | buffer limit |
 
 The same values can also be configured using the application specific registry keys.
