@@ -25,7 +25,7 @@ Wine Staging also supports the following optional dependencies:
 | **libtxc_dxtn**   | DXTn software decoding / encoding support |
 
 The compilation will also continue without these libraries installed, though you
-may want to provide as much features as possible if you creating are a package.
+may want to provide as much features as possible if you are creating a package.
 
 ### Instructions
 
