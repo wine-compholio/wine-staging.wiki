@@ -8,7 +8,10 @@
   * [[Packaging]]
 
 * [[Configuration]]
+  * [[CSMT]]
+
   * [[DLL-Redirects]]
+
 
 * [Installation](http://www.wine-staging.com/install.html)
 
