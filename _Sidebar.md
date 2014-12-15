@@ -12,6 +12,7 @@
 
   * [[DLL-Redirects]]
 
+  * [[Misc]]
 
 * [Installation](http://www.wine-staging.com/install.html)
 
