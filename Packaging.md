@@ -95,3 +95,8 @@ only the patchsets in directory `DIRNAME1` and `DIRNAME2`, you can use:
 ```bash
 make -C ./patches DESTDIR="$(pwd)" PATCHLIST="DIRNAME1.ok DIRNAME2.ok" install
 ```
+
+## Additional notes for package maintainers
+Some applications and games require fonts like Arial or Courier to run properly. In order to fix this problem Wine Staging contains some open source replacement fonts which use the same metrics as the original fonts by Microsoft. These fonts are licensed under different terms than Wine and you will need to ship the according license files.
+
+By applying the font patches the LICENSE file is being updated to reflect which files are covered by which license. Moreover you will also get the following new files containing the individual licenses: `COPYING.arial`, `COPYING.cour` and `COPYING.msyh`. Simply add these files to your package.
