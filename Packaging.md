@@ -1,9 +1,12 @@
 In case you want to compile Wine Staging or create a package for it, you should
-follow these instructions. We are using a special Makefile based system to track
-dependencies between patches and we also provide our own tools to apply binary
-patches. Simply applying all patches insides the patches folder won't work.
-Please note that it is still possible to exclude patches if desired, take a look
-at the end of this document for more details.
+follow these instructions. In the past we were using a Makefile to apply our
+patchset, but this method is deprecated in Wine 1.7.34 and greater - it turned
+out that this method was just not flexible enough when the number of patches
+increased. Instead we're now providing a script which can be used to do the same.
+
+Please note that simply applying all patches inside the `patches` folder won't
+work. Even when using the script it is still possible to exclude patches if
+desired, take a look at the end of this document for more details.
 
 ## Compiling Wine Staging
 
@@ -50,7 +53,7 @@ tar xvzf ../v1.7.33.tar.gz --strip-components 1
 
 And apply the patches:
 ```bash
-make -C ./patches DESTDIR="$(pwd)" install
+./patches/patchinstall.sh DESTDIR="$(pwd)" --all
 ```
 
 Afterwards run configure (you can also specify a prefix if you don't want to
@@ -83,9 +86,9 @@ depend on each other, and requesting an impossible situation might result in a
 failure to apply all patches.
 
 Lets assume you want to exclude the patchset in directory `DIRNAME`, then
-just invoke the Makefile like this:
+just invoke the script like this:
 ```bash
-make -C ./patches DESTDIR="$(pwd)" install -W DIRNAME.ok
+./patches/patchinstall.sh DESTDIR="$(pwd)" --all -W DIRNAME
 ```
 
 Using the same method its also possible to exclude multiple patchsets. If you
@@ -93,7 +96,7 @@ want to exclude a very large number of patches, it is easier to do specify
 a list of patches which should be included instead. To apply for example
 only the patchsets in directory `DIRNAME1` and `DIRNAME2`, you can use:
 ```bash
-make -C ./patches DESTDIR="$(pwd)" PATCHLIST="DIRNAME1.ok DIRNAME2.ok" install
+./patches/patchinstall.sh DESTDIR="$(pwd)" DIRNAME1 DIRNAME2
 ```
 
 ## Additional notes for package maintainers
