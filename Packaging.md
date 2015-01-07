@@ -1,3 +1,8 @@
+**Info: Wine 1.7.34 was not released yet, but as the process of applying the
+patches has changed this page was already updated. Take a look
+[here](https://github.com/wine-compholio/wine-staging/wiki/Packaging/cc6ae7a4508a0ec44a5e70ed7b896335dfa6ec1b)
+for the old instructions.**
+
 In case you want to compile Wine Staging or create a package for it, you should
 follow these instructions. In the past we were using a Makefile to apply our
 patchset, but this method is deprecated in Wine 1.7.34 and greater - it turned
@@ -40,15 +45,15 @@ join our IRC channel #wine-staging.
 As the first step please grab the latest Wine source (or use the git repos for
 development):
 ```bash 
-wget http://prdownloads.sourceforge.net/wine/wine-1.7.33.tar.bz2 
-wget https://github.com/wine-compholio/wine-staging/archive/v1.7.33.tar.gz
+wget http://prdownloads.sourceforge.net/wine/wine-1.7.34.tar.bz2 
+wget https://github.com/wine-compholio/wine-staging/archive/v1.7.34.tar.gz
 ```
 
 Extract the archives:
 ```bash
 tar xvjf wine-1*.tar.bz2
 cd wine-1*
-tar xvzf ../v1.7.33.tar.gz --strip-components 1
+tar xvzf ../v1.7.34.tar.gz --strip-components 1
 ```
 
 And apply the patches:
