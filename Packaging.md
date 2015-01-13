@@ -1,7 +1,5 @@
-**Info: Wine 1.7.34 was not released yet, but as the process of applying the
-patches has changed this page was already updated. Take a look
-[here](https://github.com/wine-compholio/wine-staging/wiki/Packaging/cc6ae7a4508a0ec44a5e70ed7b896335dfa6ec1b)
-for the old instructions.**
+**Info: For Wine < 1.7.34 you have to use the old instructions instead, which are available 
+[here](https://github.com/wine-compholio/wine-staging/wiki/Packaging/cc6ae7a4508a0ec44a5e70ed7b896335dfa6ec1b).**
 
 In case you want to compile Wine Staging or create a package for it, you should
 follow these instructions. In the past we were using a Makefile to apply our
