@@ -15,9 +15,9 @@ solve them in future versions. Thanks!
 ## Quick Links
 Here are some links to the most important topics. You can find the full list of pages at the sidebar.
 
-| [[images/icon-install.png]]    | [Installation](http://www.wine-staging.com/install.html) |
+| [[images/icon-install.png]]    | [[Installation]]                                         |
 |--------------------------------|----------------------------------------------------------|
 | [[images/icon-usage.png]]      | [[Usage]]                                                |
 | [[images/icon-config.png]]     | [[Configuration]]                                        |
-| [[images/icon-bug.png]]        | [Bugs](http://www.wine-staging.com/bugs.html)            |
+| [[images/icon-bug.png]]        | [Bugs](http://bugs.wine-staging.com)                     |
 | [[images/icon-contribute.png]] | [[Contributing]]                                         |
