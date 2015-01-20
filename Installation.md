@@ -22,8 +22,8 @@ Distributions
 * [Fedora](#fedora)
 * [Mageia 4](#mageia-4)
 
-[[images/distros/ubuntu.png]] 
-Ubuntu/Linux Mint
+
+[[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------
 
 Please run the following commands from a terminal, one line after each other.
