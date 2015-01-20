@@ -10,28 +10,22 @@ If your distribution is not listed below, feel free to add a feature request -
 if the demand is high enough we might consider packaging it for additional
 distributions.
 
-
 Distributions
 =============
-* [Ubuntu/Linux Mint](#-ubuntulinux-mint)
 * [Arch Linux](#-arch-linux)
 * Debian
   * [Jessie/Sid](#-debian-jessiesid)
   * [Wheezy](#-debian-wheezy)
-* [OpenSUSE](#-opensuse)
 * [Fedora](#-fedora)
+* Gentoo
+  * [Official](#-gentoo-official)
+  * [Unofficial](#-gentoo-unofficial)
+* [Linux Mint](#-ubuntulinux-mint)
 * [Mageia 4](#-mageia-4)
+* [OpenSUSE](#-opensuse)
+* [Ubuntu](#-ubuntulinux-mint)
 
 
-[[images/distros/ubuntu.png]] Ubuntu/Linux Mint
------------------------------------------------
-
-Please run the following commands from a terminal, one line after each other.
-```bash
-sudo add-apt-repository ppa:pipelight/stable
-sudo apt-get update
-sudo apt-get install --install-recommends wine-staging
-```
 
 [[images/distros/arch.png]] Arch Linux
 --------------------------------------
@@ -113,34 +107,6 @@ sudo apt-get update
 sudo apt-get install wine-staging
 ```
 
-[[images/distros/opensuse.png]] OpenSUSE
-----------------------------------------
-
-All the following steps have to be executed as root user. As a first step
-you have to add the repository - this step depends on the openSUSE version
-you're using.
-
-| openSUSE version    | Path component          |
-| ------------------- | ----------------------- |
-| openSUSE 12.2       | `/openSUSE_12.2/`       |
-| openSUSE 12.3       | `/openSUSE_12.3/`       |
-| openSUSE 13.1       | `/openSUSE_13.1/`       |
-| openSUSE 13.2       | `/openSUSE_13.2/`       |
-| openSUSE Factory    | `/openSUSE_Factory/`    |
-| openSUSE Tumbleweed | `/openSUSE_Tumbleweed/` |
-
-The following commandline is an example for openSUSE 13.1, for a different
-version just replace the path component according to the table above:
-```bash
-zypper ar --refresh http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/openSUSE_13.1/home:DarkPlayer:Pipelight.repo
-```
-
-Afterwards just run the following commands to install it:
-```bash
-zypper ref
-zypper install wine-staging
-```
-
 [[images/distros/fedora.png]] Fedora
 ------------------------------------
 
@@ -174,6 +140,14 @@ Afterwards run the following command to install the package:
 sudo yum install wine-staging
 ```
 
+[[images/distros/gentoo.png]] Gentoo (Official)
+-----------------------------------------------
+PLACEHOLDER
+
+[[images/distros/gentoo.png]] Gentoo (Unofficial)
+-------------------------------------------------
+PLACEHOLDER
+
 [[images/distros/mageia.png]] Mageia 4
 --------------------------------------
 
@@ -200,4 +174,42 @@ Afterwards run the following commands to install the package:
 ```bash
 sudo urpmi.update -a
 sudo urpmi wine-compholio
+```
+
+[[images/distros/opensuse.png]] OpenSUSE
+----------------------------------------
+
+All the following steps have to be executed as root user. As a first step
+you have to add the repository - this step depends on the openSUSE version
+you're using.
+
+| openSUSE version    | Path component          |
+| ------------------- | ----------------------- |
+| openSUSE 12.2       | `/openSUSE_12.2/`       |
+| openSUSE 12.3       | `/openSUSE_12.3/`       |
+| openSUSE 13.1       | `/openSUSE_13.1/`       |
+| openSUSE 13.2       | `/openSUSE_13.2/`       |
+| openSUSE Factory    | `/openSUSE_Factory/`    |
+| openSUSE Tumbleweed | `/openSUSE_Tumbleweed/` |
+
+The following commandline is an example for openSUSE 13.1, for a different
+version just replace the path component according to the table above:
+```bash
+zypper ar --refresh http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/openSUSE_13.1/home:DarkPlayer:Pipelight.repo
+```
+
+Afterwards just run the following commands to install it:
+```bash
+zypper ref
+zypper install wine-staging
+```
+
+[[images/distros/ubuntu.png]] Ubuntu/Linux Mint
+-----------------------------------------------
+
+Please run the following commands from a terminal, one line after each other.
+```bash
+sudo add-apt-repository ppa:pipelight/stable
+sudo apt-get update
+sudo apt-get install --install-recommends wine-staging
 ```
