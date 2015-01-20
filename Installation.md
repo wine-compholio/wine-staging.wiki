@@ -11,7 +11,7 @@ if the demand is high enough we might consider packaging it for additional
 distributions.
 
 
-![alt text](http://repos.fds-team.de/misc/images/ubuntu.png) Ubuntu / Linux Mint
+[[images/distros/ubuntu.png]] Ubuntu / Linux Mint
 --------------------------------------------------------------------------------
 
 Please run the following commands from a terminal, one line after each other.
@@ -21,7 +21,7 @@ sudo apt-get update
 sudo apt-get install --install-recommends wine-staging
 ```
 
-![alt text](http://repos.fds-team.de/misc/images/arch.png) Arch Linux
+[[images/distros/arch.png]] Arch Linux
 ---------------------------------------------------------------------
 
 As a first step you have to import the key for our repository, and set the
@@ -42,7 +42,7 @@ Now you can install Wine Staging directly using `pacman`:
 sudo pacman -Syu wine-staging
 ```
 
-![alt text](http://repos.fds-team.de/misc/images/debian.png) Debian Jessie/Sid
+[[images/distros/debian.png]] Debian Jessie/Sid
 ------------------------------------------------------------------------------
 
 *(Instructions for Debian Wheezy can be found below)*
@@ -75,7 +75,7 @@ sudo apt-get install wine-staging
 ```
 
 
-![alt text](http://repos.fds-team.de/misc/images/debian.png) Debian Wheezy
+[[images/distros/debian.png]] Debian Wheezy
 --------------------------------------------------------------------------
 
 In order to install i386 packages on a 64-bit system, you have to run the
@@ -103,7 +103,7 @@ sudo apt-get install wine-staging
 ```
 
 
-![alt text](http://repos.fds-team.de/misc/images/opensuse.png) OpenSUSE
+[[images/distros/opensuse.png]] OpenSUSE
 -----------------------------------------------------------------------
 
 All the following steps have to be executed as root user. As a first step
@@ -132,7 +132,7 @@ zypper install wine-staging
 ```
 
 
-![alt text](http://repos.fds-team.de/misc/images/fedora.png) Fedora
+[[images/distros/fedora.png]] Fedora
 -------------------------------------------------------------------
 
 **Note:** At the moment Fedora ships Wine Staging as the default version. There
@@ -166,7 +166,7 @@ sudo yum install wine-staging
 ```
 
 
-![alt text](http://repos.fds-team.de/misc/images/mageia.png) Mageia 4
+[[images/distros/mageia.png]] Mageia 4
 ---------------------------------------------------------------------
 
 As a first step please add the key for our repository
