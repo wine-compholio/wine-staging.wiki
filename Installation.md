@@ -25,7 +25,7 @@ Distributions
 * [OpenSUSE](#-opensuse)
 * [Ubuntu](#-ubuntulinux-mint)
 
----
+
 
 [[images/distros/arch.png]] Arch Linux
 --------------------------------------
@@ -47,7 +47,6 @@ Now you can install Wine Staging directly using `pacman`:
 ```bash
 sudo pacman -Syu wine-staging
 ```
----
 
 [[images/distros/debian.png]] Debian Jessie/Sid
 -----------------------------------------------
@@ -80,7 +79,6 @@ Afterwards update the package cache and install it:
 sudo apt-get update
 sudo apt-get install wine-staging
 ```
----
 
 [[images/distros/debian.png]] Debian Wheezy
 -------------------------------------------
@@ -108,7 +106,6 @@ Afterwards update the package cache and install it:
 sudo apt-get update
 sudo apt-get install wine-staging
 ```
----
 
 [[images/distros/fedora.png]] Fedora
 ------------------------------------
@@ -142,19 +139,16 @@ Afterwards run the following command to install the package:
 ```bash
 sudo yum install wine-staging
 ```
----
 
 [[images/distros/gentoo.png]] Gentoo (Official)
 -----------------------------------------------
 ---
 PLACEHOLDER
----
 
 [[images/distros/gentoo.png]] Gentoo (Unofficial)
 -------------------------------------------------
 ---
 PLACEHOLDER
----
 
 [[images/distros/mageia.png]] Mageia 4
 --------------------------------------
@@ -183,7 +177,6 @@ Afterwards run the following commands to install the package:
 sudo urpmi.update -a
 sudo urpmi wine-compholio
 ```
----
 
 [[images/distros/opensuse.png]] OpenSUSE
 ----------------------------------------
@@ -212,7 +205,6 @@ Afterwards just run the following commands to install it:
 zypper ref
 zypper install wine-staging
 ```
----
 
 [[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------------------------------------
@@ -223,4 +215,3 @@ sudo add-apt-repository ppa:pipelight/stable
 sudo apt-get update
 sudo apt-get install --install-recommends wine-staging
 ```
----
