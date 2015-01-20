@@ -25,11 +25,11 @@ Distributions
 * [OpenSUSE](#-opensuse)
 * [Ubuntu](#-ubuntulinux-mint)
 
-
+---
 
 [[images/distros/arch.png]] Arch Linux
 --------------------------------------
-
+---
 As a first step you have to import the key for our repository, and set the
 trust level to trusted:
 ```bash
@@ -47,10 +47,11 @@ Now you can install Wine Staging directly using `pacman`:
 ```bash
 sudo pacman -Syu wine-staging
 ```
+---
 
 [[images/distros/debian.png]] Debian Jessie/Sid
 -----------------------------------------------
-
+---
 *(Instructions for Debian Wheezy can be found below)*
 
 In order to install i386 packages on a 64-bit system, you have to run the
@@ -79,10 +80,11 @@ Afterwards update the package cache and install it:
 sudo apt-get update
 sudo apt-get install wine-staging
 ```
+---
 
 [[images/distros/debian.png]] Debian Wheezy
 -------------------------------------------
-
+---
 In order to install i386 packages on a 64-bit system, you have to run the
 following command as a first step:
 ```bash
@@ -106,10 +108,11 @@ Afterwards update the package cache and install it:
 sudo apt-get update
 sudo apt-get install wine-staging
 ```
+---
 
 [[images/distros/fedora.png]] Fedora
 ------------------------------------
-
+---
 **Note:** At the moment Fedora ships Wine Staging as the default version. There
 should be no need to use this packages, except support is removed again in the
 future, or the version provided by Fedora is not new enough. Check with
@@ -139,18 +142,23 @@ Afterwards run the following command to install the package:
 ```bash
 sudo yum install wine-staging
 ```
+---
 
 [[images/distros/gentoo.png]] Gentoo (Official)
 -----------------------------------------------
+---
 PLACEHOLDER
+---
 
 [[images/distros/gentoo.png]] Gentoo (Unofficial)
 -------------------------------------------------
+---
 PLACEHOLDER
+---
 
 [[images/distros/mageia.png]] Mageia 4
 --------------------------------------
-
+---
 As a first step please add the key for our repository
 ```bash
 wget http://repos.fds-team.de/Release.key
@@ -175,10 +183,11 @@ Afterwards run the following commands to install the package:
 sudo urpmi.update -a
 sudo urpmi wine-compholio
 ```
+---
 
 [[images/distros/opensuse.png]] OpenSUSE
 ----------------------------------------
-
+---
 All the following steps have to be executed as root user. As a first step
 you have to add the repository - this step depends on the openSUSE version
 you're using.
@@ -203,13 +212,15 @@ Afterwards just run the following commands to install it:
 zypper ref
 zypper install wine-staging
 ```
+---
 
 [[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------------------------------------
-
+---
 Please run the following commands from a terminal, one line after each other.
 ```bash
 sudo add-apt-repository ppa:pipelight/stable
 sudo apt-get update
 sudo apt-get install --install-recommends wine-staging
 ```
+---
