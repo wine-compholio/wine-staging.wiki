@@ -1,11 +1,8 @@
 * [[Home]]
 
-* [Bugs](http://www.wine-staging.com/bugs.html)
+* [[Installation]]
 
-* [[Contributing]]
-  * [[Development]]
-
-  * [[Packaging]]
+* [[Usage]]
 
 * [[Configuration]]
   * [[CUDA]]
@@ -20,6 +17,9 @@
 
   * [[PhysX]]
 
-* [[Installation]]
+* [Bugs](http://www.wine-staging.com/bugs.html)
 
-* [[Usage]]
+* [[Contributing]]
+  * [[Development]]
+
+  * [[Packaging]]
