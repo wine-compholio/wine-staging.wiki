@@ -146,7 +146,7 @@ sudo yum install wine-staging
 At the time of writing, the most recent version of wine in the portage tree
 is =app-emulation/wine-1.7.33.  For this version, staging is built in by 
 selecting the "pipelight" USE flag.
-```bash
+```
 # echo "app-emulation/wine pipelight" >> /etc/portage/package.use
 # emerge -av app-emulation/wine
 ```
@@ -165,7 +165,7 @@ These instructions assume that you have a functional layman setup.  If you do
 not have layman setup, see [Gentoo Wiki: Layman](http://wiki.gentoo.org/wiki/Layman)
 
 Once you have layman working, you want to fetch and add `wine-overlay`.
-```bash
+```
 # layman -o https://raw.githubusercontent.com/NP-Hardass/wine-overlay/master/overlay.xml -f -a wine-overlay
 ```
 The ebuilds in `wine-overlay` have several USE flags of note:
@@ -175,7 +175,7 @@ The ebuilds in `wine-overlay` have several USE flags of note:
 * `pulseaudio` enables PulseAudio support
 
 Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
-```bash
+```
 # echo "app-emulation/wine staging pipelight" >> /etc/portage/package.use
 # emerge -av app-emuation/wine::wine-overlay
 ```
