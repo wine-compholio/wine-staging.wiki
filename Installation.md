@@ -32,9 +32,9 @@ Distributions
 ---
 As a first step you have to import the key for our repository, and set the
 trust level to trusted:
-```bash
-sudo pacman-key -r E49CC0415DC2D5CA
-sudo pacman-key --lsign-key E49CC0415DC2D5CA
+```
+$ sudo pacman-key -r E49CC0415DC2D5CA
+$ sudo pacman-key --lsign-key E49CC0415DC2D5CA
 ```
 
 Afterwards you have to add the following lines to `/etc/pacman.conf`:
@@ -44,8 +44,8 @@ Server = http://cdn.fds-team.de/stable/arch/$arch
 ```
 
 Now you can install Wine Staging directly using `pacman`:
-```bash
-sudo pacman -Syu wine-staging
+```
+$ sudo pacman -Syu wine-staging
 ```
 
 [[images/distros/debian.png]] Debian Jessie/Sid
@@ -55,14 +55,14 @@ sudo pacman -Syu wine-staging
 
 In order to install i386 packages on a 64-bit system, you have to run the
 following command as a first step:
-```bash
-sudo dpkg --add-architecture i386
+```
+$ sudo dpkg --add-architecture i386
 ```
 
 Afterwards import the key for our repository:
-```bash
+```
 wget http://repos.fds-team.de/Release.key
-sudo apt-key add Release.key
+$ sudo apt-key add Release.key
 ```
 
 And add our repository at the end of your `/etc/apt/sources.list` file:
@@ -75,9 +75,9 @@ deb http://cdn.fds-team.de/stable/debian/ sid main
 ```
 
 Afterwards update the package cache and install it:
-```bash
-sudo apt-get update
-sudo apt-get install wine-staging
+```
+$ sudo apt-get update
+$ sudo apt-get install wine-staging
 ```
 
 [[images/distros/debian.png]] Debian Wheezy
@@ -85,14 +85,14 @@ sudo apt-get install wine-staging
 ---
 In order to install i386 packages on a 64-bit system, you have to run the
 following command as a first step:
-```bash
-sudo dpkg --add-architecture i386
+```
+$ sudo dpkg --add-architecture i386
 ```
 
 Afterwards import the key for our repository:
-```bash
+```
 wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian_7.0/Release.key
-sudo apt-key add Release.key
+$ sudo apt-key add Release.key
 ```
 
 And add our repository at the end of your `/etc/apt/sources.list` file:
@@ -102,9 +102,9 @@ deb http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian
 ```
 
 Afterwards update the package cache and install it:
-```bash
-sudo apt-get update
-sudo apt-get install wine-staging
+```
+$ sudo apt-get update
+$ sudo apt-get install wine-staging
 ```
 
 [[images/distros/fedora.png]] Fedora
@@ -131,13 +131,13 @@ Fedora version you're using.
 
 The following commandline is an example for Fedora 19, for a different version
 just replace the path component according to the table above:
-```bash
-sudo wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Fedora_19/home:DarkPlayer:Pipelight.repo -O /etc/yum.repos.d/pipelight.repo
+```
+$ sudo wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Fedora_19/home:DarkPlayer:Pipelight.repo -O /etc/yum.repos.d/pipelight.repo
 ```
 
 Afterwards run the following command to install the package:
-```bash
-sudo yum install wine-staging
+```
+$ sudo yum install wine-staging
 ```
 
 [[images/distros/gentoo.png]] Gentoo (Portage)
@@ -184,28 +184,28 @@ Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
 --------------------------------------
 ---
 As a first step please add the key for our repository
-```bash
+```
 wget http://repos.fds-team.de/Release.key
 rpm --import Release.key
 ```
 
 If you're using a 32-bit version of Mageia just add the repository
 for 32-bit packages:
-```bash
-sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+```
+$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 ```
 
 For a 64-bit version of Mageia you'll need both the 32-bit and the
 64-bit repository:
-```bash
-sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
-sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
+```
+$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+$ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
 ```
 
 Afterwards run the following commands to install the package:
-```bash
-sudo urpmi.update -a
-sudo urpmi wine-compholio
+```
+$ sudo urpmi.update -a
+$ sudo urpmi wine-compholio
 ```
 
 [[images/distros/opensuse.png]] OpenSUSE
@@ -226,22 +226,22 @@ you're using.
 
 The following commandline is an example for openSUSE 13.1, for a different
 version just replace the path component according to the table above:
-```bash
-zypper ar --refresh http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/openSUSE_13.1/home:DarkPlayer:Pipelight.repo
+```
+# zypper ar --refresh http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/openSUSE_13.1/home:DarkPlayer:Pipelight.repo
 ```
 
 Afterwards just run the following commands to install it:
-```bash
-zypper ref
-zypper install wine-staging
+```
+# zypper ref
+# zypper install wine-staging
 ```
 
 [[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------------------------------------
 ---
 Please run the following commands from a terminal, one line after each other.
-```bash
-sudo add-apt-repository ppa:pipelight/stable
-sudo apt-get update
-sudo apt-get install --install-recommends wine-staging
+```
+$ sudo add-apt-repository ppa:pipelight/stable
+$ sudo apt-get update
+$ sudo apt-get install --install-recommends wine-staging
 ```
