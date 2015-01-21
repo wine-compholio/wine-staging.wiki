@@ -155,11 +155,11 @@ selecting the "pipelight" USE flag.
 ---------------------------------------------
 ---
 Wine is also available via the wine-overlay `https://github.com/NP-Hardass/wine-overlay`
-which is manage by a gentoo user, NP-Hardass. The ebuilds available in this
+which is managed by a gentoo user, NP-Hardass. The ebuilds available in this
 overlay feature a number of bugfixes and improved dependency handling. This
 overlay also provides bleeding edge wine support, including a fully functional
-live ebuild. Any bugs regarding the ebuild should be filed on the wine-overlay
-Github issue tracker.
+live ebuild. Any bugs regarding the ebuild should be filed on the [wine-overlay
+Github issue tracker](https://github.com/NP-Hardass/wine-overlay/issues).
 
 These instructions assume that you have a functional layman setup.  If you do
 not have layman setup, see [Gentoo Wiki: Layman](http://wiki.gentoo.org/wiki/Layman)
@@ -185,8 +185,8 @@ Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
 ---
 As a first step please add the key for our repository
 ```
-wget http://repos.fds-team.de/Release.key
-rpm --import Release.key
+# wget http://repos.fds-team.de/Release.key
+# rpm --import Release.key
 ```
 
 If you're using a 32-bit version of Mageia just add the repository
