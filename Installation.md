@@ -61,7 +61,7 @@ $ sudo dpkg --add-architecture i386
 
 Afterwards import the key for our repository:
 ```
-wget http://repos.fds-team.de/Release.key
+$ wget http://repos.fds-team.de/Release.key
 $ sudo apt-key add Release.key
 ```
 
@@ -91,7 +91,7 @@ $ sudo dpkg --add-architecture i386
 
 Afterwards import the key for our repository:
 ```
-wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian_7.0/Release.key
+$ wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian_7.0/Release.key
 $ sudo apt-key add Release.key
 ```
 
@@ -177,7 +177,7 @@ The ebuilds in `wine-overlay` have several USE flags of note:
 Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
 ```
 # echo "app-emulation/wine staging pipelight" >> /etc/portage/package.use
-# emerge -av app-emuation/wine::wine-overlay
+# emerge -av app-emulation/wine::wine-overlay
 ```
 
 [[images/distros/mageia.png]] Mageia 4
