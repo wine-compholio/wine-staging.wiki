@@ -18,8 +18,8 @@ Distributions
   * [Wheezy](#-debian-wheezy)
 * [Fedora](#-fedora)
 * Gentoo
-  * [Official](#-gentoo-official)
-  * [Unofficial](#-gentoo-unofficial)
+  * [Portage](#-gentoo-portage)
+  * [Layman](#-gentoo-layman)
 * [Linux Mint](#-ubuntulinux-mint)
 * [Mageia 4](#-mageia-4)
 * [OpenSUSE](#-opensuse)
@@ -140,15 +140,45 @@ Afterwards run the following command to install the package:
 sudo yum install wine-staging
 ```
 
-[[images/distros/gentoo.png]] Gentoo (Official)
------------------------------------------------
+[[images/distros/gentoo.png]] Gentoo (Portage)
+----------------------------------------------
 ---
-PLACEHOLDER
+At the time of writing, the most recent version of wine in the portage tree
+is =app-emulation/wine-1.7.33.  For this version, staging is built in by 
+selecting the "pipelight" USE flag.
+```bash
+# echo "app-emulation/wine pipelight" >> /etc/portage/package.use
+# emerge -av app-emulation/wine
+```
 
-[[images/distros/gentoo.png]] Gentoo (Unofficial)
--------------------------------------------------
+[[images/distros/gentoo.png]] Gentoo (Layman)
+---------------------------------------------
 ---
-PLACEHOLDER
+Wine is also available via the wine-overlay `https://github.com/NP-Hardass/wine-overlay`
+which is manage by a gentoo user, NP-Hardass. The ebuilds available in this
+overlay feature a number of bugfixes and improved dependency handling. This
+overlay also provides bleeding edge wine support, including a fully functional
+live ebuild. Any bugs regarding the ebuild should be filed on the wine-overlay
+Github issue tracker.
+
+These instructions assume that you have a functional layman setup.  If you do
+not have layman setup, see [Gentoo Wiki: Layman](http://wiki.gentoo.org/wiki/Layman)
+
+Once you have layman working, you want to fetch and add `wine-overlay`.
+```bash
+# layman -o https://raw.githubusercontent.com/NP-Hardass/wine-overlay/master/overlay.xml -f -a wine-overlay
+```
+The ebuilds in `wine-overlay` have several USE flags of note:
+* `staging` enables Wine Staging
+* `pipelight` enables Pipelight support
+* `s3tc` enables S3 Texture Compression
+* `pulseaudio` enables PulseAudio support
+
+Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
+```bash
+# echo "app-emulation/wine staging pipelight" >> /etc/portage/package.use
+# emerge -av app-emuation/wine::wine-overlay
+```
 
 [[images/distros/mageia.png]] Mageia 4
 --------------------------------------
