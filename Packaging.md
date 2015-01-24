@@ -43,15 +43,15 @@ join our IRC channel #wine-staging.
 As the first step please grab the latest Wine source (or use the git repos for
 development):
 ```bash 
-wget http://prdownloads.sourceforge.net/wine/wine-1.7.34.tar.bz2 
-wget https://github.com/wine-compholio/wine-staging/archive/v1.7.34.tar.gz
+wget http://prdownloads.sourceforge.net/wine/wine-1.7.35.tar.bz2 
+wget https://github.com/wine-compholio/wine-staging/archive/v1.7.35.tar.gz
 ```
 
 Extract the archives:
 ```bash
 tar xvjf wine-1*.tar.bz2
 cd wine-1*
-tar xvzf ../v1.7.34.tar.gz --strip-components 1
+tar xvzf ../v1.7.35.tar.gz --strip-components 1
 ```
 
 And apply the patches:
