@@ -29,6 +29,7 @@ Wine Staging also supports the following optional dependencies:
 | **libpulse**      | PulseAudio support                        |
 | **libattr**       | Windows ACL support                       |
 | **libtxc_dxtn**   | DXTn software decoding / encoding support |
+| **libva-x11**     | GPU video decoding                        |
 
 The compilation will also continue without these libraries installed, though you
 may want to provide as much features as possible if you are creating a package.
