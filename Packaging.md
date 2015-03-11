@@ -28,9 +28,11 @@ Wine Staging also supports the following optional dependencies:
 | ----------------- | ----------------------------------------- |
 | **libpulse**      | PulseAudio support                        |
 | **libattr**       | Windows ACL support                       |
-| **libtxc_dxtn**   | DXTn software decoding / encoding support |
+| **libtxc_dxtn**   | DXTn software decoding / encoding support (*) |
 | **libva-x11**     | GPU video decoding via X11                |
 | **libva-drm**     | GPU video decoding via DRM                |
+
+(*) Since 1.7.37 it is not necessary anymore to have this library available at build time, if it is called either `libtxc_dxtn.so` or `libtxc_dxtn_s2tc.so.0`. If your distro uses a library with a different name, you still need it. This change was done to simplify building Wine Staging on distros where `libtxc_dxtn` is not available in the official repositories.
 
 The compilation will also continue without these libraries installed, though you
 may want to provide as much features as possible if you are creating a package.
