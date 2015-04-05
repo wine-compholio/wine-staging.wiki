@@ -29,7 +29,7 @@ Before you can make use of the realtime priority levels, you need to give the wi
 #### setcap
 The easiest and simplest way is to set file capabilities on the wineserver:
 
-sudo setcap cap_sys_nice+ep /opt/wine-staging/bin/wineserver
+`sudo setcap cap_sys_nice+ep /opt/wine-staging/bin/wineserver`
 
 This should be enough on most systems, but will be reset on a wine staging update.
 
