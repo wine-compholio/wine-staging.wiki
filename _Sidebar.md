@@ -11,6 +11,8 @@
 
   * [[DLL-Redirects]]
 
+  * [[Environment-Variables]]
+
   * [[Misc]]
 
   * [[NVAPI]]
