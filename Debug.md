@@ -31,7 +31,7 @@ In case you want to see all warnings from ntdll (additionally to errors and fixm
 WINEDEBUG=warn+ntdll wine test.exe
 ```
 
-Wine Staging also provides a way to control the debug settings for different (child) processes. This is especially useful if you want to debug a game which needs to be started by a launcher or programs like Uplay. The following line will disable the debug output for all programs for which the executable image filename does not match game.exe:
+Wine Staging also provides a way to control the debug settings for each (child) process independently. This is especially useful if you want to debug a game which needs to be started by a launcher or programs like Uplay. The following line will disable the debug output for all programs for which the executable image filename does not match `game.exe`:
 
 ```
 WINEDEBUG=-game.exe:-all wine launcher.exe
@@ -43,7 +43,7 @@ If you also want to turn on relay for the game, you can use the following comman
 WINEDEBUG=-game.exe:-all,+game.exe:+relay wine launcher.exe
 ```
 
-Usually you would write the debug messages into a file as the output can get quite big depending on the enabled debug channels. Several hundred megabytes or multiple gigabytes are not unusual when enabling relay. Another problem you may encounter are overlapped debug messages when a program uses multiple threads or sub processes. You can prevent this by using the append mode in the following way:
+Usually you would write the debug messages into a file as the output can get quite big depending on the enabled debug channels. Several hundred megabytes or multiple gigabytes are not unusual when `+relay` is enabled for example. Another problem you may encounter are overlapped debug messages when a program uses multiple threads or sub processes. You can prevent this by using the append mode in the following way:
 
 ```
 WINEDEBUG=... wine game.exe >> debug.log 2>&1
@@ -56,12 +56,13 @@ Now you should know everything required to create proper debug logs.
 As mentioned earlier the possible debug channels usually match the name of the dlls provided by Wine, but there are also exceptions and special debug channels. Those special debug channels do not control a single module but affect all modules or all debug messages. The most important ones are:
 
 * **tid** prints the thread id before all debug messages
+* **timestamp** prints the timestamp in front of all debug messages
 * **relay** prints all functions calls to wine dlls and their return values
 * **seh** show more detailed information about exceptions
 
-You should use +tid if you are debugging multiple threads or processes and it generally doesn't hurt to enable it all the time. If you are searching for a bug and don't have a clue what is going wrong, the relay channel might be useful. It prints a lot of information about all regular function calls and will often contain failed functions call, but you should be aware that calls to COM interfaces are not logged this way. You will for example not be able to find an error in d3d9 this way.
+You should use `+tid` if you are debugging multiple threads or processes and it generally doesn't hurt to enable it all the time. If you are searching for a bug and don't have a clue what is going wrong, the `+relay` channel might be useful. It prints a lot of information about all regular function calls and will often also contain a hint where the problem might be, but you should be aware that calls to COM interfaces are not logged with this method. You will for example not be able to find an error in d3d9 interfaces this way.
 
-The seh channel prints informations about exceptions like invalid memory access. You should always take a look at if the application crashes, especially if the application catches the crash and shows it's own crash dialog.
+The `+seh` channel prints information about exceptions like invalid memory accesses. You should always take a look at it if the application crashes, especially when the application catches the exception and shows it's own crash dialog.
 
 You can find more information about this special debug channels in the WineHQ [Wiki](http://wiki.winehq.org/DebugChannels#head-fa55a4d4ce8b60a7bfb45bb68a8a5b484c900f8c).
 
