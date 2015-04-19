@@ -19,6 +19,8 @@
 
   * [[PhysX]]
 
+* [[Debug]]
+
 * [Bugs](https://bugs.wine-staging.com)
 
 * [[Contributing]]
