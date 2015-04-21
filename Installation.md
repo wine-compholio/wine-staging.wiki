@@ -1,14 +1,17 @@
 Ready-to-use packages for Wine Staging are available for a variety
 of different Linux distributions directly for download. Just follow the
-instructions below to install it (and all required dependencies). After the
-installation, please take a look at the next section for instructions how
-to use it in order to run your desired application.
-
-For information about how to use Wine Staging please refer to our [[Usage]] site.
-
+instructions below to install it (and all required dependencies).
 If your distribution is not listed below, feel free to add a feature request -
 if the demand is high enough we might consider packaging it for additional
 distributions.
+
+**Remark:** For historical reasons and to allow testing of Staging and
+non-Staging Wine versions in parallel the packages will be installed
+to `/opt/wine-staging/` unless stated otherwise. If you want to use
+Wine Staging as your main wine version without having to type the full
+path each time, it is recommended to install a `wine-staging-compat`
+package which will provide compatibility symlinks. Currently such compatibility
+packages are available for Ubuntu/Debian and ArchLinux.
 
 Distributions
 =============
@@ -29,7 +32,6 @@ Distributions
 
 [[images/distros/arch.png]] Arch Linux
 --------------------------------------
----
 As a first step you have to import the key for our repository, and set the
 trust level to trusted:
 ```
@@ -48,9 +50,17 @@ Now you can install Wine Staging directly using `pacman`:
 $ sudo pacman -Syu wine-staging
 ```
 
+If you want to avoid typing the full path each time you can additionally
+install the `wine-staging-compat` package which provides compatibility symlinks:
+```
+$ sudo pacman -Syu wine-staging-compat
+```
+
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
+
 [[images/distros/debian.png]] Debian Jessie/Sid
 -----------------------------------------------
----
 *(Instructions for Debian Wheezy can be found below)*
 
 In order to install i386 packages on a 64-bit system, you have to run the
@@ -80,9 +90,17 @@ $ sudo apt-get update
 $ sudo apt-get install wine-staging
 ```
 
+If you want to avoid typing the full path each time you can additionally
+install the `wine-staging-compat` package which provides compatibility symlinks:
+```
+$ sudo apt-get install wine-staging-compat
+```
+
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
+
 [[images/distros/debian.png]] Debian Wheezy
 -------------------------------------------
----
 In order to install i386 packages on a 64-bit system, you have to run the
 following command as a first step:
 ```
@@ -107,16 +125,25 @@ $ sudo apt-get update
 $ sudo apt-get install wine-staging
 ```
 
+If you want to avoid typing the full path each time you can additionally
+install the `wine-staging-compat` package which provides compatibility symlinks:
+```
+$ sudo apt-get install wine-staging-compat
+```
+
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
+
 [[images/distros/fedora.png]] Fedora
 ------------------------------------
----
 **Note:** At the moment Fedora ships Wine Staging as the default version. There
 should be no need to use this packages, except support is removed again in the
 future, or the version provided by Fedora is not new enough. Check with
 `wine --version` and `wine --patches` to find out if your version has any patches
-applied or not.
+applied or not. When the version already ends with ` (Staging)` there is no need
+to do anything and you can use Wine Staging out of the box.
 
-The version provided in our Fedora repository will install to `/usr/bin/wine`
+The version provided in our own Fedora repository will install to `/usr/bin/wine`
 and replaces the regular Wine version. It is not possible to have both our version
 and the one officially provided by Fedora installed at the same time.
 
@@ -140,20 +167,25 @@ Afterwards run the following command to install the package:
 $ sudo yum install wine-staging
 ```
 
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
+
 [[images/distros/gentoo.png]] Gentoo (Portage)
 ----------------------------------------------
----
-At the time of writing, the most recent version of wine in the portage tree
-is =app-emulation/wine-1.7.33.  For this version, staging is built in by 
-selecting the "pipelight" USE flag.
+In current versions of Wine all Staging features can be easily enabled by selecting
+the "staging" USE flag and (re)compiling the Wine version. Please note that the USE
+flag was renamed some time ago, in older Wine versions a similar functionality is
+available with the "pipelight" USE flag.
+
 ```
-# echo "app-emulation/wine pipelight" >> /etc/portage/package.use
+# echo "app-emulation/wine staging" >> /etc/portage/package.use
 # emerge -av app-emulation/wine
 ```
 
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
 [[images/distros/gentoo.png]] Gentoo (Layman)
 ---------------------------------------------
----
 Wine is also available via the wine-overlay `https://github.com/NP-Hardass/wine-overlay`
 which is managed by a gentoo user, NP-Hardass. The ebuilds available in this
 overlay feature a number of bugfixes and improved dependency handling. This
@@ -180,9 +212,10 @@ Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
 # emerge -av app-emulation/wine::wine-overlay
 ```
 
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
 [[images/distros/mageia.png]] Mageia 4
 --------------------------------------
----
 As a first step please add the key for our repository
 ```
 # wget http://repos.fds-team.de/Release.key
@@ -205,12 +238,15 @@ $ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia
 Afterwards run the following commands to install the package:
 ```
 $ sudo urpmi.update -a
-$ sudo urpmi wine-compholio
+$ sudo urpmi wine-staging
 ```
+
+There is currently no compatibility symlinks package available yet for Mageia, so make sure
+to type always the full path `/opt/wine-staging/bin/wine` in order to run Wine Staging.
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
 
 [[images/distros/opensuse.png]] OpenSUSE
 ----------------------------------------
----
 All the following steps have to be executed as root user. As a first step
 you have to add the repository - this step depends on the openSUSE version
 you're using.
@@ -236,12 +272,24 @@ Afterwards just run the following commands to install it:
 # zypper install wine-staging
 ```
 
+There is currently no compatibility symlinks package available yet for openSUSE, so make sure
+to type always the full path `/opt/wine-staging/bin/wine` in order to run Wine Staging.
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+
+
 [[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------------------------------------
----
 Please run the following commands from a terminal, one line after each other.
 ```
 $ sudo add-apt-repository ppa:pipelight/stable
 $ sudo apt-get update
 $ sudo apt-get install --install-recommends wine-staging
 ```
+
+If you want to avoid typing the full path each time you can additionally
+install the `wine-staging-compat` package which provides compatibility symlinks:
+```
+$ sudo apt-get install wine-staging-compat
+```
+
+For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
