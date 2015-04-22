@@ -48,10 +48,8 @@ git format-patch --keep-subject origin
 
 You will now get one or multiple files starting from 0001-* which contain your
 changes. Now you only need to send us your patches. The easiest way is to create
-a bug report containing theses files and some additional description, for
-example if your changes fix a bug. The github bug tracker does not support file
-attachments (we are looking for alternatives) so you will need to upload them
-somewhere, for example as github gist or on dropbox. Alternatively you can also
+a bug report under "Patch Submission" containing theses files and some additional description, for
+example if your changes fix a bug. Alternatively you can also
 fork Wine Staging and make a pull request on github, but this makes it necessary
 to add the patches correctly to our Makefile system. Take a look at the end of
 this document for further information.
