@@ -13,6 +13,12 @@ path each time, it is recommended to install a `wine-staging-compat`
 package which will provide compatibility symlinks. Currently such compatibility
 packages are available for Ubuntu/Debian and ArchLinux.
 
+**Update 2015/09/25:** We moved our builds to a new server and added support
+for Mageia 5 and Debian Stretch. If you encounter any problems with the new
+packages or repositories, please contact us, either via email to
+[webmaster@fds-team.de](mailto:webmaster@fds-team.de) or on our IRC
+channel #wine-staging.
+
 Distributions
 =============
 * [Arch Linux](#-arch-linux)
@@ -59,7 +65,7 @@ $ sudo pacman -Syu wine-staging-compat
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
 
 
-[[images/distros/debian.png]] Debian Jessie/Sid
+[[images/distros/debian.png]] Debian Jessie/Stretch/Sid
 -----------------------------------------------
 *(Instructions for Debian Wheezy can be found below)*
 
@@ -80,7 +86,10 @@ And add our repository at the end of your `/etc/apt/sources.list` file:
 # For Debian Jessie add the following line:
 deb http://cdn.fds-team.de/stable/debian/ jessie main
 
-# For Debian Sid this one:
+# For Debian Stretch this one:
+deb http://cdn.fds-team.de/stable/debian/ stretch main
+
+# And for Debian Sid this one:
 deb http://cdn.fds-team.de/stable/debian/ sid main
 ```
 
@@ -214,8 +223,8 @@ Once you've chosen your USE flags, let's tell Portage, and emerge.  For example:
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
 
-[[images/distros/mageia.png]] Mageia 4
---------------------------------------
+[[images/distros/mageia.png]] Mageia 4/5
+----------------------------------------
 As a first step please add the key for our repository
 ```
 # wget http://repos.fds-team.de/Release.key
@@ -225,12 +234,21 @@ As a first step please add the key for our repository
 If you're using a 32-bit version of Mageia just add the repository
 for 32-bit packages:
 ```
+# If you are using Mageia 4
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+
+# If you are using Mageia 5
+$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/5/i586/
 ```
 
 For a 64-bit version of Mageia you'll need both the 32-bit and the
 64-bit repository:
 ```
+# If you are using Mageia 4
+$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+$ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
+
+# If you are using Mageia 5
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 $ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
 ```
