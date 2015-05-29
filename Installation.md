@@ -234,21 +234,21 @@ As a first step please add the key for our repository
 If you're using a 32-bit version of Mageia just add the repository
 for 32-bit packages:
 ```
-# If you are using Mageia 4
+# If you are using 32-bit Mageia 4
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 
-# If you are using Mageia 5
+# If you are using 32-bit Mageia 5
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/5/i586/
 ```
 
 For a 64-bit version of Mageia you'll need both the 32-bit and the
 64-bit repository:
 ```
-# If you are using Mageia 4
+# If you are using 64-bit Mageia 4
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 $ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
 
-# If you are using Mageia 5
+# If you are using 64-bit Mageia 5
 $ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
 $ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
 ```
