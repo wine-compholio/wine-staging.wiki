@@ -23,14 +23,14 @@ Distributions
 =============
 * [Arch Linux](#-arch-linux)
 * Debian
-  * [Jessie/Sid](#-debian-jessiesid)
+  * [Jessie/Stretch/Sid](#-debian-jessiestretchsid)
   * [Wheezy](#-debian-wheezy)
 * [Fedora](#-fedora)
 * Gentoo
   * [Portage](#-gentoo-portage)
   * [Layman](#-gentoo-layman)
 * [Linux Mint](#-ubuntulinux-mint)
-* [Mageia 4](#-mageia-4)
+* [Mageia 4/5](#-mageia-45)
 * [OpenSUSE](#-opensuse)
 * [Ubuntu](#-ubuntulinux-mint)
 
