@@ -46,8 +46,12 @@ git format-patch --keep-subject origin
 ```
 
 You will now get one or multiple files starting from 0001-* which contain your
-changes. Now you only need to send us your patches. The easiest way is to create
-a [bug report](https://bugs.wine-staging.com/) under "Patch Submission" containing theses files and some additional description, for example if your changes fix a bug.
+changes. Now you only need to send us your patches.
+
+## Submitting patches
+
+The easiest way to submit patches is to create
+a [bug report](https://bugs.wine-staging.com/) under "Patch Submission" containing the patch files and some additional description of the issue you are trying to resolve. For example, if your changes fix a particular bug or addresses an issue reported by a code analyzer (Coverity, etc).
 
 Independent on how you send us your changes we will try to verify the
 correctness. Please be patient and give us up to about a week to review them -
