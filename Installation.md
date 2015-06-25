@@ -3,7 +3,8 @@ of different Linux distributions directly for download. Just follow the
 instructions below to install it (and all required dependencies).
 If your distribution is not listed below, feel free to add a feature request -
 if the demand is high enough we might consider packaging it for additional
-distributions.
+distributions. Alternatively, you can compile Wine Staging as described on our
+Packaging [[site|Packaging#compiling-wine-staging]].
 
 **Remark:** For historical reasons and to allow testing of Staging and
 non-Staging Wine versions in parallel the packages will be installed
