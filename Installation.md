@@ -22,19 +22,20 @@ channel #wine-staging.
 
 Distributions
 =============
-* [Arch Linux](#-arch-linux)
-* Debian
-  * [Jessie/Stretch/Sid](#-debian-jessiestretchsid)
-  * [Wheezy](#-debian-wheezy)
-* [Fedora](#-fedora)
-* Gentoo
-  * [Portage](#-gentoo-portage)
-  * [Layman](#-gentoo-layman)
-* [Linux Mint](#-ubuntulinux-mint)
-* [Mageia 4/5](#-mageia-45)
-* [OpenSUSE](#-opensuse)
-* [Ubuntu](#-ubuntulinux-mint)
-
+* Linux
+  * [Arch Linux](#-arch-linux)
+  * Debian
+    * [Jessie/Stretch/Sid](#-debian-jessiestretchsid)
+    * [Wheezy](#-debian-wheezy)
+  * [Fedora](#-fedora)
+  * Gentoo
+    * [Portage](#-gentoo-portage)
+    * [Layman](#-gentoo-layman)
+  * [Linux Mint](#-ubuntulinux-mint)
+  * [Mageia 4/5](#-mageia-45)
+  * [OpenSUSE](#-opensuse)
+  * [Ubuntu](#-ubuntulinux-mint)
+* [Mac OS X](#-mac-os-x)
 
 
 [[images/distros/arch.png]] Arch Linux
@@ -310,5 +311,13 @@ install the `wine-staging-compat` package which provides compatibility symlinks:
 ```
 $ sudo apt-get install wine-staging-compat
 ```
+
+Mac OS X
+-----------------------------------------------
+Starting with Wine Staging 1.7.46 we provide prebuilt packages for Mac OS X 10.8+. Those packages should be considered as beta version for now. They contain only the Wine files including the native `winemac` driver (+ dependencies), but no graphical tools for Wine prefix management. For now it is necessary to manually download and install the new package on each new release. We might implement an auto updater in the future. 
+
+In order to use the package, you first need to install [XQuartz](http://xquartz.macosforge.org/landing/) 2.7.7 or higher. This is necessary because various binaries are linked against libraries from the XQuartz package. 
+
+To install Wine Staging simply grab the latest `.pkg` from our [repository](http://repos.fds-team.de/stable/macosx/i686/) and run the installer. The files will be placed under `/opt/wine-staging`. You may want to run `/opt/wine-staging/bin/wine --check-libs` after the installation to make sure that all necessary dependencies can be found (except libnetapi and libodbc which are not essential).
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
