@@ -35,7 +35,7 @@ Distributions
   * [Mageia 4/5](#-mageia-45)
   * [OpenSUSE](#-opensuse)
   * [Ubuntu](#-ubuntulinux-mint)
-* [Mac OS X](#-mac-os-x)
+* [Mac OS X](#mac-os-x)
 
 
 [[images/distros/arch.png]] Arch Linux
