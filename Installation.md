@@ -50,7 +50,7 @@ $ sudo pacman-key --lsign-key E49CC0415DC2D5CA
 Afterwards you have to add the following lines to `/etc/pacman.conf`:
 ```
 [pipelight]
-Server = http://cdn.fds-team.de/stable/arch/$arch
+Server = https://repos.wine-staging.com/arch/$arch
 ```
 
 Now you can install Wine Staging directly using `pacman`:
@@ -79,20 +79,20 @@ $ sudo dpkg --add-architecture i386
 
 Afterwards import the key for our repository:
 ```
-$ wget http://repos.fds-team.de/Release.key
+$ wget https://repos.wine-staging.com/Release.key
 $ sudo apt-key add Release.key
 ```
 
 And add our repository at the end of your `/etc/apt/sources.list` file:
 ```
 # For Debian Jessie add the following line:
-deb http://cdn.fds-team.de/stable/debian/ jessie main
+deb https://repos.wine-staging.com/debian/ jessie main
 
 # For Debian Stretch this one:
-deb http://cdn.fds-team.de/stable/debian/ stretch main
+deb https://repos.wine-staging.com/debian/ stretch main
 
 # And for Debian Sid this one:
-deb http://cdn.fds-team.de/stable/debian/ sid main
+deb https://repos.wine-staging.com/debian/ sid main
 ```
 
 Afterwards update the package cache and install it:
@@ -229,7 +229,7 @@ For more information about how to use Wine Staging please refer to our [[Usage]]
 ----------------------------------------
 As a first step please add the key for our repository
 ```
-# wget http://repos.fds-team.de/Release.key
+# wget https://repos.wine-staging.com/Release.key
 # rpm --import Release.key
 ```
 
@@ -237,22 +237,22 @@ If you're using a 32-bit version of Mageia just add the repository
 for 32-bit packages:
 ```
 # If you are using 32-bit Mageia 4
-$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
+$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/4/i586/
 
 # If you are using 32-bit Mageia 5
-$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/5/i586/
+$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/5/i586/
 ```
 
 For a 64-bit version of Mageia you'll need both the 32-bit and the
 64-bit repository:
 ```
 # If you are using 64-bit Mageia 4
-$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
-$ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
+$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/4/i586/
+$ sudo urpmi.addmedia "Wine Staging 64-bit" https://repos.wine-staging.com/mageia/4/x86_64/
 
 # If you are using 64-bit Mageia 5
-$ sudo urpmi.addmedia "Wine Staging 32-bit" http://cdn.fds-team.de/stable/mageia/4/i586/
-$ sudo urpmi.addmedia "Wine Staging 64-bit" http://cdn.fds-team.de/stable/mageia/4/x86_64/
+$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/4/i586/
+$ sudo urpmi.addmedia "Wine Staging 64-bit" https://repos.wine-staging.com/mageia/4/x86_64/
 ```
 
 Afterwards run the following commands to install the package:
@@ -318,6 +318,6 @@ Starting with Wine Staging 1.7.46 we provide prebuilt packages for Mac OS X 10.8
 
 In order to use the package, you first need to install [XQuartz](http://xquartz.macosforge.org/landing/) 2.7.7 or higher. This is necessary because various binaries are linked against libraries from the XQuartz package. 
 
-To install Wine Staging simply grab the latest `.pkg` from our [repository](http://repos.fds-team.de/stable/macosx/i686/) and run the installer. The files will be placed under `/opt/wine-staging`. You may want to run `/opt/wine-staging/bin/wine --check-libs` after the installation to make sure that all necessary dependencies can be found (except libnetapi and libodbc which are not essential).
+To install Wine Staging simply grab the latest `.pkg` from our [repository](https://repos.wine-staging.com/macosx/i686/) and run the installer. The files will be placed under `/opt/wine-staging`. You may want to run `/opt/wine-staging/bin/wine --check-libs` after the installation to make sure that all necessary dependencies can be found (except libnetapi and libodbc which are not essential).
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
