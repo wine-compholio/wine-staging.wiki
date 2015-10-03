@@ -14,12 +14,6 @@ path each time, it is recommended to install a `wine-staging-compat`
 package which will provide compatibility symlinks. Currently such compatibility
 packages are available for Ubuntu/Debian and ArchLinux.
 
-**Update 2015/09/25:** We moved our builds to a new server and added support
-for Mageia 5 and Debian Stretch. If you encounter any problems with the new
-packages or repositories, please contact us, either via email to
-[webmaster@fds-team.de](mailto:webmaster@fds-team.de) or on our IRC
-channel #wine-staging.
-
 Distributions
 =============
 * Linux
