@@ -34,6 +34,12 @@ Distributions
 
 [[images/distros/arch.png]] Arch Linux
 --------------------------------------
+Arch Linux provides Wine Staging in the official multilib repositories. You can install the package using:
+```
+$ sudo pacman -Syu wine-staging
+```
+Unlike our previously self created wine-staging package, the official package installs all files under `/usr` and therefore conflicts with other wine versions. If you upgrade from our packages, you might run into package conflicts or wonder why there are no files under /opt/wine-staging any more. If you want to keep Wine Staging under `/opt`, you need to switch to our new `wine-staging-opt` package as described below.
+
 As a first step you have to import the key for our repository, and set the
 trust level to trusted:
 ```
@@ -49,13 +55,7 @@ Server = https://repos.wine-staging.com/arch/$arch
 
 Now you can install Wine Staging directly using `pacman`:
 ```
-$ sudo pacman -Syu wine-staging
-```
-
-If you want to avoid typing the full path each time you can additionally
-install the `wine-staging-compat` package which provides compatibility symlinks:
-```
-$ sudo pacman -Syu wine-staging-compat
+$ sudo pacman -Syu wine-staging-opt
 ```
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
