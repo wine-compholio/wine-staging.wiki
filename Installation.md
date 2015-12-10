@@ -8,19 +8,17 @@ Packaging [[site|Packaging#compiling-wine-staging]].
 
 **Remark:** For historical reasons and to allow testing of Staging and
 non-Staging Wine versions in parallel the packages will be installed
-to `/opt/wine-staging/` unless stated otherwise. If you want to use
+to `/opt/wine-staging/`. If you want to use
 Wine Staging as your main wine version without having to type the full
-path each time, it is recommended to install a `wine-staging-compat`
-package which will provide compatibility symlinks. Currently such compatibility
-packages are available for Ubuntu/Debian and ArchLinux.
+path each time, it is recommended to install the `winehq-staging`
+package which adds compatibility symlinks.
 
 Distributions
 =============
 * Linux
   * [Arch Linux](#-arch-linux)
   * Debian
-    * [Jessie/Stretch/Sid](#-debian-jessiestretchsid)
-    * [Wheezy](#-debian-wheezy)
+    * [Wheezy/Jessie/Stretch/Sid](#-debian-wheezyjessiestretchsid)
   * [Fedora](#-fedora)
   * Gentoo
     * [Portage](#-gentoo-portage)
@@ -61,7 +59,7 @@ $ sudo pacman -Syu wine-staging-opt
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
 
 
-[[images/distros/debian.png]] Debian Jessie/Stretch/Sid
+[[images/distros/debian.png]] Debian Wheezy/Jessie/Stretch/Sid
 -----------------------------------------------
 *(Instructions for Debian Wheezy can be found below)*
 
@@ -79,7 +77,10 @@ $ sudo apt-key add Release.key
 
 And add our repository at the end of your `/etc/apt/sources.list` file:
 ```
-# For Debian Jessie add the following line:
+# For Debian Wheezy add the following line:
+deb https://repos.wine-staging.com/debian/ wheezy main
+
+# For Debian Jessie this one:
 deb https://repos.wine-staging.com/debian/ jessie main
 
 # For Debian Stretch this one:
@@ -96,80 +97,43 @@ $ sudo apt-get install wine-staging
 ```
 
 If you want to avoid typing the full path each time you can additionally
-install the `wine-staging-compat` package which provides compatibility symlinks:
+install the `winehq-staging` package which provides compatibility symlinks:
 ```
-$ sudo apt-get install wine-staging-compat
-```
-
-For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
-
-
-[[images/distros/debian.png]] Debian Wheezy
--------------------------------------------
-In order to install i386 packages on a 64-bit system, you have to run the
-following command as a first step:
-```
-$ sudo dpkg --add-architecture i386
-```
-
-Afterwards import the key for our repository:
-```
-$ wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian_7.0/Release.key
-$ sudo apt-key add Release.key
-```
-
-And add our repository at the end of your `/etc/apt/sources.list` file:
-```
-# For Debian Wheezy add the following line:
-deb http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Debian_7.0/ ./
-```
-
-Afterwards update the package cache and install it:
-```
-$ sudo apt-get update
-$ sudo apt-get install wine-staging
-```
-
-If you want to avoid typing the full path each time you can additionally
-install the `wine-staging-compat` package which provides compatibility symlinks:
-```
-$ sudo apt-get install wine-staging-compat
+$ sudo apt-get install winehq-staging
 ```
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
-
 
 [[images/distros/fedora.png]] Fedora
 ------------------------------------
-**Note:** At the moment Fedora ships Wine Staging as the default version. There
+**Note:** Fedora ships Wine Staging as the default version. There
 should be no need to use this packages, except support is removed again in the
 future, or the version provided by Fedora is not new enough. Check with
 `wine --version` and `wine --patches` to find out if your version has any patches
 applied or not. When the version already ends with ` (Staging)` there is no need
 to do anything and you can use Wine Staging out of the box.
 
-The version provided in our own Fedora repository will install to `/usr/bin/wine`
-and replaces the regular Wine version. It is not possible to have both our version
-and the one officially provided by Fedora installed at the same time.
+The version provided in our own Fedora repository will install to `/opt/wine-staging/`
+and does not replace the regular Wine version. You can replace your normal wine version
+by installing the `winehq-staging` package.
 
-As a first step you have to add the repository - this step depends on the
-Fedora version you're using.
-
-| Fedora version  | Patch component |
-| --------------- | --------------- |
-| Fedora 18       | `/Fedora_18/`   |
-| Fedora 19       | `/Fedora_19/`   |
-| Fedora 20       | `/Fedora_20/`   |
-
-The following commandline is an example for Fedora 19, for a different version
-just replace the path component according to the table above:
+The following commandline adds our repository to your system:
 ```
-$ sudo wget http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/Fedora_19/home:DarkPlayer:Pipelight.repo -O /etc/yum.repos.d/pipelight.repo
+# For Fedora 22
+dnf config-manager --add-repo https://repos.wine-staging.com/fedora/22/wine-staging.repo
+
+# For Fedora 23
+dnf config-manager --add-repo https://repos.wine-staging.com/fedora/23/wine-staging.repo
 ```
 
 Afterwards run the following command to install the package:
 ```
-$ sudo yum install wine-staging
+# For installation in /opt/wine-staging
+dnf apt-get install wine-staging
+
+# As default wine version
+dnf apt-get install winehq-staging
+
 ```
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
@@ -261,9 +225,7 @@ For more information about how to use Wine Staging please refer to our [[Usage]]
 
 [[images/distros/opensuse.png]] OpenSUSE
 ----------------------------------------
-All the following steps have to be executed as root user. As a first step
-you have to add the repository - this step depends on the openSUSE version
-you're using.
+We do no longer build Wine Staging packages for OpenSUSE on our own, instead [Marcus Meissner](http://wiki.winehq.org/MarcusMeissner) takes care of this. You can install the packages as described below.
 
 | openSUSE version    | Path component          |
 | ------------------- | ----------------------- |
@@ -277,7 +239,7 @@ you're using.
 The following commandline is an example for openSUSE 13.1, for a different
 version just replace the path component according to the table above:
 ```
-# zypper ar --refresh http://download.opensuse.org/repositories/home:/DarkPlayer:/Pipelight/openSUSE_13.1/home:DarkPlayer:Pipelight.repo
+# zypper ar --refresh http://download.opensuse.org/repositories/Emulators:/Wine/openSUSE_13.1/Emulators:Wine.repo
 ```
 
 Afterwards just run the following commands to install it:
@@ -286,16 +248,14 @@ Afterwards just run the following commands to install it:
 # zypper install wine-staging
 ```
 
-There is currently no compatibility symlinks package available yet for openSUSE, so make sure
-to type always the full path `/opt/wine-staging/bin/wine` in order to run Wine Staging.
-For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
+Please note that the package replaces your regular Wine version unlike the other packages provided directly by us.
 
 
 [[images/distros/ubuntu.png]] Ubuntu/Linux Mint
 -----------------------------------------------
 Please run the following commands from a terminal, one line after each other.
 ```
-$ sudo add-apt-repository ppa:pipelight/stable
+$ sudo add-apt-repository ppa:wine/wine-builds
 $ sudo apt-get update
 $ sudo apt-get install --install-recommends wine-staging
 ```
@@ -303,7 +263,7 @@ $ sudo apt-get install --install-recommends wine-staging
 If you want to avoid typing the full path each time you can additionally
 install the `wine-staging-compat` package which provides compatibility symlinks:
 ```
-$ sudo apt-get install wine-staging-compat
+$ sudo apt-get install winehq-staging
 ```
 
 Mac OS X
