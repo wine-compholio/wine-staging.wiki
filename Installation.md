@@ -61,7 +61,6 @@ For more information about how to use Wine Staging please refer to our [[Usage]]
 
 [[images/distros/debian.png]] Debian Wheezy/Jessie/Stretch/Sid
 -----------------------------------------------
-*(Instructions for Debian Wheezy can be found below)*
 
 In order to install i386 packages on a 64-bit system, you have to run the
 following command as a first step:
