@@ -234,6 +234,7 @@ We do no longer build Wine Staging packages for OpenSUSE on our own, instead [Ma
 | openSUSE 13.2       | `/openSUSE_13.2/`       |
 | openSUSE Factory    | `/openSUSE_Factory/`    |
 | openSUSE Tumbleweed | `/openSUSE_Tumbleweed/` |
+| openSUSE Leap 42.1  | `/openSUSE_Leap_42.1/`  |
 
 The following commandline is an example for openSUSE 13.1, for a different
 version just replace the path component according to the table above:
