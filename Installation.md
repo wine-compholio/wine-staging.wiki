@@ -261,7 +261,7 @@ $ sudo apt-get install --install-recommends wine-staging
 ```
 
 If you want to avoid typing the full path each time you can additionally
-install the `wine-staging-compat` package which provides compatibility symlinks:
+install the `winehq-staging` package which provides compatibility symlinks:
 ```
 $ sudo apt-get install winehq-staging
 ```
