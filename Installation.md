@@ -208,8 +208,8 @@ $ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/magei
 $ sudo urpmi.addmedia "Wine Staging 64-bit" https://repos.wine-staging.com/mageia/4/x86_64/
 
 # If you are using 64-bit Mageia 5
-$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/4/i586/
-$ sudo urpmi.addmedia "Wine Staging 64-bit" https://repos.wine-staging.com/mageia/4/x86_64/
+$ sudo urpmi.addmedia "Wine Staging 32-bit" https://repos.wine-staging.com/mageia/5/i586/
+$ sudo urpmi.addmedia "Wine Staging 64-bit" https://repos.wine-staging.com/mageia/5/x86_64/
 ```
 
 Afterwards run the following commands to install the package:
