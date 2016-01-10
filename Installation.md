@@ -36,28 +36,7 @@ Arch Linux provides Wine Staging in the official multilib repositories. You can 
 ```
 $ sudo pacman -Syu wine-staging
 ```
-Unlike our previously self created wine-staging package, the official package installs all files under `/usr` and therefore conflicts with other wine versions. If you upgrade from our packages, you might run into package conflicts or wonder why there are no files under /opt/wine-staging any more. If you want to keep Wine Staging under `/opt`, you need to switch to our new `wine-staging-opt` package as described below.
-
-As a first step you have to import the key for our repository, and set the
-trust level to trusted:
-```
-$ sudo pacman-key -r E49CC0415DC2D5CA
-$ sudo pacman-key --lsign-key E49CC0415DC2D5CA
-```
-
-Afterwards you have to add the following lines to `/etc/pacman.conf`:
-```
-[pipelight]
-Server = https://repos.wine-staging.com/arch/$arch
-```
-
-Now you can install Wine Staging directly using `pacman`:
-```
-$ sudo pacman -Syu wine-staging-opt
-```
-
-For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
-
+Unlike our previous self created wine-staging package, the official package installs all files under `/usr` and therefore conflicts with other wine versions. If you want to install `wine-staging` somewhere else, please modify the `PKGBUILD` file accordingly and rebuild the package.
 
 [[images/distros/debian.png]] Debian Wheezy/Jessie/Stretch/Sid
 -----------------------------------------------
@@ -268,10 +247,8 @@ $ sudo apt-get install winehq-staging
 
 Mac OS X
 -----------------------------------------------
-Starting with Wine Staging 1.7.46 we provide prebuilt packages for Mac OS X 10.8+. Those packages should be considered as beta version for now. They contain only the Wine files including the native `winemac` driver (+ dependencies), but no graphical tools for Wine prefix management. For now it is necessary to manually download and install the new package on each new release. We might implement an auto updater in the future. 
+Starting with Wine Staging 1.7.46 we provide prebuilt packages for Mac OS X 10.8+. Those packages should be considered as beta version for now. They contain only the Wine files including the native `winemac` driver (+ dependencies), but no graphical tools for Wine prefix management. For now it is necessary to manually download and install the new package on each new release. We might implement an auto updater in the future.
 
-In order to use the package, you first need to install [XQuartz](http://xquartz.macosforge.org/landing/) 2.7.7 or higher. This is necessary because various binaries are linked against libraries from the XQuartz package. 
-
-To install Wine Staging simply grab the latest `.pkg` from our [repository](https://repos.wine-staging.com/macosx/i686/) and run the installer. The files will be placed under `/opt/wine-staging`. You may want to run `/opt/wine-staging/bin/wine --check-libs` after the installation to make sure that all necessary dependencies can be found (except libnetapi and libodbc which are not essential).
+In order to use the package, you first need to install [XQuartz](http://xquartz.macosforge.org/landing/) 2.7.7 or higher. This is necessary because various binaries are linked against libraries from the XQuartz package. To install Wine Staging simply grab the latest `.pkg` from our [repository](https://repos.wine-staging.com/macosx/i686/) and run the installer. It is possible to install the package either for all users (needs administrator privileges), or just for your current user. After the installation is finished, you should find an entry "Wine Staging" in your Launchpad. By clicking on it, a new Terminal window opens with a short introduction. It is recommended to run `wine --check-libs` after the installation to make sure that all necessary dependencies can be found (except libnetapi and libodbc which are not essential). You can now directly start wine/winecfg/... from the Terminal, as the `$PATH` variable is set correctly. For user convenience, the package also associates itself with all *.exe files, which means you can run windows executables just by double-clicking on them.
 
 For more information about how to use Wine Staging please refer to our [[Usage]] Wiki page.
