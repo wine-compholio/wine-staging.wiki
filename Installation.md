@@ -1,6 +1,6 @@
 Ready-to-use packages for Wine Staging are available for a variety
-of different Linux distributions directly for download. Just follow the
-instructions below to install it (and all required dependencies).
+of Linux distributions and for Mac OS X. Just follow the
+installation instructions for your operating system below.
 If your distribution is not listed below, feel free to add a feature request -
 if the demand is high enough we might consider packaging it for additional
 distributions. Alternatively, you can compile Wine Staging as described on our
