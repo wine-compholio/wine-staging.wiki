@@ -1,15 +1,7 @@
-**Info: For Wine < 1.7.34 you have to use the old instructions instead, which are available 
-[here](https://github.com/wine-compholio/wine-staging/wiki/Packaging/cc6ae7a4508a0ec44a5e70ed7b896335dfa6ec1b).**
-
 In case you want to compile Wine Staging or create a package for it, you should
-follow these instructions. In the past we were using a Makefile to apply our
-patchset, but this method is deprecated in Wine 1.7.34 and greater - it turned
-out that this method was just not flexible enough when the number of patches
-increased. Instead we're now providing a script which can be used to do the same.
-
-Please note that simply applying all patches inside the `patches` folder won't
-work. Even when using the script it is still possible to exclude patches if
-desired, take a look at the end of this document for more details.
+follow these instructions. Please note that simply applying all patches inside
+the `patches` folder won't work. Even when using the script it is still possible
+to exclude patches if desired, take a look at the end of this document for more details.
 
 ## Compiling Wine Staging
 
@@ -84,6 +76,26 @@ And install it (you only need sudo for a system-wide installation):
 ```bash
 sudo make install
 ```
+
+### Failure to apply all patches
+
+When trying to build the current git version of Wine Staging (and not a release
+tag), it can happen from time to time that `patchinstall.sh` will fail because of
+a failure to apply all patches. This happens either when patches get upstream
+into the development branch (and have to be deleted from Wine Staging), or when
+changes in the development branch conflict with Wine Staging patchsets. In both
+cases we will try to fix the problem as soon as possible, and there is usually
+no need to open a separate bug report for it.
+
+To workaround this issue, you can run:
+```bash
+./patches/patchinstall.sh --upstream-commit
+```
+
+It will return a git commit hash like `d04a54857cc84f881393e4bc794185650a302084`.
+By checking out exactly this commit in the Wine git repository, you should be able
+to apply all patches without issues. Alternatively you can also wait until we push
+a commit to rebase Wine Staging against the current development branch.
 
 ### Excluding patches
 
