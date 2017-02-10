@@ -12,7 +12,7 @@ to take a look at an existing Wine source packages. In case you are using a 64
 bit system, you can optionally decide to compile Wine for 32 and 64 bit to create
 a "WOW64" build, but you will always need at least the 32 bit part. Depending on
 the Distribution you are using, this can be a bit complicated and you can find
-some tips in the Wine [Wiki](http://wiki.winehq.org/WineOn64bit).
+some tips in the Wine [Wiki](https://wiki.winehq.org/Building_Wine#Shared_WoW64).
 
 Wine Staging also supports the following optional dependencies:
 
